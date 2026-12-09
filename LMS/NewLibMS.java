@@ -1,37 +1,114 @@
 package LMS;
 
+import java.util.*;
+import java.time.*;
 
+import LMS.MyClass.*;
+import LMS.DataBase.*;
 /**
- * NewLibMS 클래스의 설명을 작성하세요.
+ * NewLibMS 도서관의 이용자, 도서 및 대출 기록을 관리하는 클래스.
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320029_이상민)
+ * @version (2026.12.09)
  */
 public class NewLibMS
 {
-    private String libraryName;
-    private LibDB<Book> bookDB;
-    private LibDB<USer> userDB;
-    private ArrayList<Loan> loanDB;
+    private String libraryName;     // 도서관 이름
+    private LibDB<User> userDB;     // 등록된 이용자 목록
+    private LibDB<Book> bookDB;     // 등록된 도서 목록
+    private ArrayList<Loan> loanDB; // 전체 대출 및 반납 이력
 
     /**
-     * NewLibMS 클래스의 객체 생성자
+     * NewLibMS - 도서관 이름과 빈 저장소들을 초기화한다.
      */
     public NewLibMS()
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        libraryName = "NewLibMS";
+        userDB = new LibDB<User>();
+        bookDB = new LibDB<Book>();
+        loanDB = new ArrayList<Loan>();
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * registerUser() - 새로운 이용자를 등록하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     * @param  userID   이용자 ID
+     * @param  name     이름
      */
-    public int sampleMethod(int y)
+    public void registerUser(String userID, String name)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        User user = new User(userID, name);
+        userDB.addElement(user);
     }
+
+    /**
+     * registerBook() -새로운 도서를 등록하는 메소드.
+     *
+     * @param  bookID   도서 ID
+     * @param  title    도서 제목
+     * @param  author   저자
+     */
+    public void registerBook(String bookID, String title, String author)
+    {
+        Book book = new Book(bookID, title, author);
+        bookDB.addElement(book);
+    }
+
+    /**
+     * displayBooksForLoan() - 대출 가능한 도서를 도서 ID의 오름차순으로 반환하는 메소드.
+     *
+     * @return    대출 가능한 도서 목록, 없을 시 빈 목록
+     */
+    public ArrayList<Book> displayBooksForLoan()
+    {
+        ArrayList<Book> books = bookDB.getElementArray();
+        ArrayList<String> ids = new ArrayList<String>();
+        ArrayList<Book> booksForLoan = new ArrayList<Book>();
+
+        for(Book book: books){
+            String bookID = book.getID();
+            Loan activeLoan = findActiveLoan(bookID);
+
+            if(activeLoan == null){
+                ids.add(bookID);
+            }
+        }
+
+        Collections.sort(ids);
+
+        for(String id: ids){
+            Book book = bookDB.findElement(id);
+            booksForLoan.add(book);
+        }
+
+        return booksForLoan;
+    }
+    
+    /**
+     * displayBooksOnLoan() - 대출 중인 도서를 도서 ID의 오름차순으로 반환하는 메소드.
+     *
+     * @return    미반납 대출 목록, 없을 시 빈 목록
+    */
+    public ArrayList<Book> displayBooksOnLoan()
+    {
+        ArrayList<String> ids = new ArrayList<String>();
+        ArrayList<Loan> activeLoans = new ArrayList<Loan>();
+        
+        for(Loan loan: loanDB){
+            if(!loan.isReturned()){
+                Book book = loan.getBorrowedBook();
+                ids.add(book.getID());
+            }
+        }
+        
+        Collections.sort(ids);
+        
+        for(String id: ids){
+            Loan loan = findActiveLoan(id);
+            activeLoans.add(loan);
+        }
+        
+        return activeLoans;
+    }
+
 }
