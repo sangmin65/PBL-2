@@ -2,12 +2,12 @@ package LMS.MyClass;
 
 
 /**
- * DB_Element 클래스의 설명을 작성하세요.
+ * DB_Element - Book과 User의 공통 부모 클래스.
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320029_이상민)
+ * @version (2026.12.09)
  */
 public abstract class DB_Element
 {
-    
+    public abstract String getID();
 }
