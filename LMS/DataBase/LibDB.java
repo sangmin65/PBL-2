@@ -1,36 +1,72 @@
 package LMS.DataBase;
+
 import LMS.MyClass.DB_Element;
-
-
+import java.util.*;
 /**
- * LibDB 클래스의 설명을 작성하세요.
+ * LibDB - ArrayList<T>를 이용하여 Book, User 객체를 저장하고 관리하는 제너릭 클래스.
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320029_이상민)
+ * @version (2026.12.09)
  */
 public class LibDB<T extends DB_Element>
 {
-    // 인스턴스 변수 - 다음의 예제를 사용자에 맞게 변경하세요.
-    private int x;
+    private ArrayList<T> db;  // 객체를 저장하는 목록
 
     /**
      * LibDB 클래스의 객체 생성자
      */
     public LibDB()
     {
-        // 인스턴스 변수 초기화
-        x = 0;
+        db = new ArrayList<T>();
     }
 
     /**
-     * 예제 메소드 - 이 주석을 사용자에 맞게 바꾸십시오
+     * addElement() - 전달받은 객체를 목록에 추가하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 더하기 y의 결과값을 반환
+     *
+     * @param  element 목록에 추가할 객체.
      */
-    public int sampleMethod(int y)
+    public void addElement(T element)
     {
-        // 여기에 코드를 작성하세요.
-        return x + y;
+        db.add(element);
+    }
+
+    /**
+     * findElement() - 목록을 순회하며 ID를 비교, 일치하는 객체 반환. 없을 경우 null을 반환하는 메소드.
+     *
+     * @param  id   검색할 객체의 ID
+     * @return   ID가 일치하는 객체. 없을 시 null
+     */
+    public T findElement(String id)
+    {
+        for (T element: db){
+            if(element.getID().equals(id)){
+                return element;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * getElementArray() - 데이터베이스에 저장된 전체 목록을 반환하는 메소드.
+     *
+     *
+     * @return   저장된 객체들을 담고 있는 목록.
+     */
+    public ArrayList<T> getElementArray()
+    {
+        return db;
+    }
+
+    /**
+     * printAllElement() - 저장된 모든 객체의 정보를 출력하는 메소드.
+     *
+     */
+    public void printAllElements()
+    {
+        for (T element : db){
+            System.out.println(element);
+        }
     }
 }
