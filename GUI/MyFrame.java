@@ -16,6 +16,10 @@ public class MyFrame extends JFrame
     {
         this.setTitle("도서관 관리 시스템");
         this.setSize(700, 600);
+        
+        NorthPanel northPanel = new NorthPanel();
+        this.add(northPanel);
+        
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setVisible(true);
     }
