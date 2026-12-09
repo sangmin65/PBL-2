@@ -3,7 +3,7 @@ import javax.swing.*;
 import java.awt.*;
 
 /**
- * Write a description of class NorthPanel here.
+ * NorthPanel - 시스템 제목을 표시하는 패널
  *
  * @author (your name)
  * @version (a version number or a date)

@@ -18,7 +18,7 @@ public class WestPanel extends JPanel
     private JButton availableBooksBtn;
     private JButton borrowedBooksBtn;
     /**
-     * Constructor for objects of class WestPanel
+     * NorthPanel 클래스의 객체 생성자
      */
     public WestPanel(ActionListener listener)
     {
