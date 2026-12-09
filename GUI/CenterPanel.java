@@ -6,8 +6,8 @@ import java.awt.event.ActionListener;
 /**
  * Write a description of class CenterPanel here.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (2024320052 오번가수영)
+ * @version (2026-12-09)
  */
 public class CenterPanel extends JPanel
 {
@@ -29,6 +29,8 @@ public class CenterPanel extends JPanel
     
     private JTextField borrowUserIDField;
     private JTextField borrowBookIDField;
+    private JTextField returnUserIDField;
+    private JTextField returnBookIDField;
     
     private JTextArea availableBooksArea;
     private JTextArea borrowedBooksArea;
