@@ -2,7 +2,7 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 /**
  * Write a description of class WestPanel here.
  *
@@ -15,7 +15,7 @@ public class WestPanel extends JPanel
     private JButton registerBookBtn;
     private JButton borrowBookBtn;
     private JButton returnBookBtn;
-    private JButton availableBookBtn;
+    private JButton availableBooksBtn;
     private JButton borrowedBooksBtn;
     /**
      * Constructor for objects of class WestPanel
@@ -35,7 +35,7 @@ public class WestPanel extends JPanel
         
         registerUserBtn.setActionCommand("REGISTER_USER");
         registerBookBtn.setActionCommand("REGISTER_BOOK");
-        borrowedBookBtn.setActionCommand("BORROW_BOOK");
+        borrowedBooksBtn.setActionCommand("BORROW_BOOK");
         returnBookBtn.setActionCommand("RETURN_BOOK");
         availableBooksBtn.setActionCommand("AVAILABLE_BOOKS");
         borrowedBooksBtn.setActionCommand("BORROWED_BOOKS");
