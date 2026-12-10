@@ -119,8 +119,8 @@ public class MyListener implements ActionListener
                 southPanel.setStatus("이용자 ID와 이름을 모두 입력해주세요.");
                 return;
             }
-            libMS.registerUser(userID, name);
-            southPanel.setStatus("이용자 등록이 완료되었습니다.");
+            String result = libMS.registerUser(userID, name);
+            southPanel.setStatus(result);
         }
         else if(command.equals("SUBMIT_BOOK"))
         {
@@ -134,8 +134,8 @@ public class MyListener implements ActionListener
                 return;
             }
 
-            libMS.registerBook(bookID, title, author);
-            southPanel.setStatus("도서 등록이 완료되었습니다.");
+            String result = libMS.registerBook(bookID, title, author);
+            southPanel.setStatus(result);
         }
         else if (command.equals("SUBMIT_BORROW"))
         {

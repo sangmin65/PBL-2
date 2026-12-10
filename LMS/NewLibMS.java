@@ -34,11 +34,18 @@ public class NewLibMS
      *
      * @param  userID   이용자 ID
      * @param  name     이름
+     * @return 등록 성공 또는 실패 사유 메시지
      */
-    public void registerUser(String userID, String name)
+    public String registerUser(String userID, String name)
     {
+        if (userDB.findElement(userID) != null){
+            return "이미 등록된 이용자 ID입니다.";
+        }
+
         User user = new User(userID, name);
         userDB.addElement(user);
+
+        return "이용자 등록이 완료되었습니다.";
     }
 
     /**
@@ -47,11 +54,19 @@ public class NewLibMS
      * @param  bookID   도서 ID
      * @param  title    도서 제목
      * @param  author   저자
+     * @return 등록 성공 또는 실패 사유 메시지
      */
-    public void registerBook(String bookID, String title, String author)
+    public String registerBook(String bookID, String title, String author)
     {
+        if (bookDB.findElement(bookID) != null)
+        {
+            return "이미 등록된 도서 ID입니다.";
+        }
+
         Book book = new Book(bookID, title, author);
         bookDB.addElement(book);
+
+        return "도서 등록이 완료되었습니다.";
     }
 
     /**
