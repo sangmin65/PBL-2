@@ -125,7 +125,7 @@ public class CenterPanel extends JPanel
         authorField = addInput(panel, "저자", 230);
         
         addButton(panel, "등록", "SUBMIT_BOOK", 150, 320);
-        addButton(panel, "초기화", "RESET_USER", 380, 320);
+        addButton(panel, "초기화", "RESET_BOOK", 380, 320);
         
         return panel;
     }

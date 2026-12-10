@@ -1,11 +1,12 @@
 package GUI;
 import java.awt.event.*;
 import LMS.*;
+import LMS.MyClass.*;
 
 /**
  * MyListener 버튼 이벤트를 처리하는 클래스
  *
- * @author (2023320018 김현중)
+ * @author (2023320018 김현중, 2022320029_이상민)
  * @version (2026.12.10)
  */
 public class MyListener implements ActionListener
@@ -39,64 +40,128 @@ public class MyListener implements ActionListener
     {
         String command = e.getActionCommand();
 
-        if(command.equals("registerUser"))
+        if(command.equals("REGISTER_USER"))
         {
-            centerPanel.showPanel("registerUser");
+            centerPanel.showPanel("REGISTER_USER");
             southPanel.setStatus("신규 이용자 등록");
         }
-        else if(command.equals("registerBook"))
+        else if(command.equals("REGISTER_BOOK"))
         {
-            centerPanel.showPanel("registerBook");
-            southPanel.setStatus("신규 서적 등록");
+            centerPanel.showPanel("REGISTER_BOOK");
+            southPanel.setStatus("신규 도서 등록");
         }
-        else if(command.equals("borrowBook"))
+        else if(command.equals("BORROW_BOOK"))
         {
-            centerPanel.showPanel("borrowBook");
-            southPanel.setStatus("서적 대출");
+            centerPanel.showPanel("BORROW_BOOK");
+            southPanel.setStatus("도서 대출");
         }
-        else if(command.equals("returnBook"))
+        else if(command.equals("RETURN_BOOK"))
         {
-            centerPanel.showPanel("returnBook");
-            southPanel.setStatus("서적 반납");
+            centerPanel.showPanel("RETURN_BOOK");
+            southPanel.setStatus("도서 반납");
         }
-        else if(command.equals("availableBooks"))
+        else if (command.equals("AVAILABLE_BOOKS")
+                 || command.equals("REFRESH_AVAILABLE"))
         {
-            centerPanel.showPanel("availableBooks");
-            southPanel.setStatus("대출 가능 서적 목록");
+            centerPanel.showPanel("AVAILABLE_BOOKS");
+
+            StringBuilder text = new StringBuilder();
+
+            for (Book book : libMS.displayBooksForLoan())
+            {
+                text.append(book).append("\n");
+            }
+
+            if (text.length() == 0)
+            {
+                text.append("대출 가능한 도서가 없습니다.");
+            }
+
+            centerPanel.setAvailableBooks(text.toString());
+            southPanel.setStatus("대출 가능 도서 목록 조회 완료");
         }
-        else if(command.equals("borrowedBooks"))
+        else if (command.equals("BORROWED_BOOKS")
+                 || command.equals("REFRESH_BORROWED"))
         {
-            centerPanel.showPanel("borrowedBooks");
-            southPanel.setStatus("대출 중 서적 목록");
+            centerPanel.showPanel("BORROWED_BOOKS");
+
+            StringBuilder text = new StringBuilder();
+
+            for (Loan loan : libMS.displayBooksOnLoan())
+            {
+                text.append(loan).append("\n");
+            }
+
+            if (text.length() == 0)
+            {
+                text.append("대출 중인 도서가 없습니다.");
+            }
+
+            centerPanel.setBorrowedBooks(text.toString());
+            southPanel.setStatus("대출 중인 도서 목록 조회 완료");
         }
-        else if(command.equals("clear"))
+        else if(command.equals("RESET_USER")
+                 || command.equals("RESET_BOOK")
+                 || command.equals("RESET_BORROW")
+                 || command.equals("RESET_RETURN"))
         {
             centerPanel.clearFields();
             southPanel.setStatus("입력 내용 초기화");
         }
-        else if(command.equals("userSubmit"))
+        else if(command.equals("SUBMIT_USER"))
         {
-            southPanel.setStatus("이용자 등록 기능 연결 필요");
+            String userID = centerPanel.getUserID();
+            String name = centerPanel.getUserName();
+            
+            if(userID.isEmpty() || name.isEmpty()){
+                southPanel.setStatus("이용자 ID와 이름을 모두 입력해주세요.");
+                return;
+            }
+            libMS.registerUser(userID, name);
+            southPanel.setStatus("이용자 등록이 완료되었습니다.");
         }
-        else if(command.equals("bookSubmit"))
+        else if(command.equals("SUBMIT_BOOK"))
         {
-            southPanel.setStatus("서적 등록 기능 연결 필요");
+            String bookID = centerPanel.getBookID();
+            String title = centerPanel.getBookTitle();
+            String author = centerPanel.getAuthor();
+
+            if (bookID.isEmpty() || title.isEmpty() || author.isEmpty())
+            {
+                southPanel.setStatus("도서 ID, 제목, 저자를 모두 입력해주세요.");
+                return;
+            }
+
+            libMS.registerBook(bookID, title, author);
+            southPanel.setStatus("도서 등록이 완료되었습니다.");
         }
-        else if(command.equals("borrowSubmit"))
+        else if (command.equals("SUBMIT_BORROW"))
         {
-            southPanel.setStatus("대출 기능 연결 필요");
+            String userID = centerPanel.getBorrowUserID();
+            String bookID = centerPanel.getBorrowBookID();
+
+            if (userID.isEmpty() || bookID.isEmpty())
+            {
+                southPanel.setStatus("이용자 ID와 도서 ID를 모두 입력해주세요.");
+                return;
+            }
+
+            String result = libMS.borrowBook(userID, bookID);
+            southPanel.setStatus(result);
         }
-        else if(command.equals("returnSubmit"))
+        else if (command.equals("SUBMIT_RETURN"))
         {
-            southPanel.setStatus("반납 기능 연결 필요");
-        }
-        else if(command.equals("availableSubmit"))
-        {
-            southPanel.setStatus("대출 가능 서적 조회 기능 연결 필요");
-        }
-        else if(command.equals("borrowedSubmit"))
-        {
-            southPanel.setStatus("대출 중 서적 조회 기능 연결 필요");
+            String userID = centerPanel.getReturnUserID();
+            String bookID = centerPanel.getReturnBookID();
+
+            if (userID.isEmpty() || bookID.isEmpty())
+            {
+                southPanel.setStatus("이용자 ID와 도서 ID를 모두 입력해주세요.");
+                return;
+            }
+
+            String result = libMS.returnBook(userID, bookID);
+            southPanel.setStatus(result);
         }
     }
 }

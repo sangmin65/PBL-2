@@ -23,7 +23,7 @@ public class MyFrame extends JFrame
     public MyFrame()
     {
         this.setTitle("도서관 관리 시스템");
-        this.setSize(700, 600);
+        this.setSize(900, 600);
 
         libMS = new NewLibMS();
         MyListener listener = new MyListener(libMS);
