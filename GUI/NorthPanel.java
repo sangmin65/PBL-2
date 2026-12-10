@@ -17,8 +17,14 @@ public class NorthPanel extends JPanel
      */
     public NorthPanel()
     {
+
         this.setLayout(new GridLayout(2, 1));
         this.setPreferredSize(new Dimension(700, 80));
+
+
+        setLayout(new GridLayout(2, 1));
+        setPreferredSize(new Dimension(900, 80));
+        
 
         titleLabel = new JLabel("도서관 관리 시스템");
         titleLabel.setHorizontalAlignment(JLabel.CENTER);
