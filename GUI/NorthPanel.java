@@ -5,8 +5,8 @@ import java.awt.*;
 /**
  * NorthPanel - 시스템 제목을 표시하는 패널
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (2023320018 김현중)
+ * @version (2026.12.10)
  */
 public class NorthPanel extends JLabel
 {
@@ -18,7 +18,7 @@ public class NorthPanel extends JLabel
     public NorthPanel()
     {
         this.setLayout(new GridLayout(2, 1));
-        this.setPreferredSize(new Dimension(900, 80));
+        this.setPreferredSize(new Dimension(700, 80));
         
         titleLabel = new JLabel("도서관 관리 시스템");
         titleLabel.setHorizontalAlignment(JLabel.CENTER);
