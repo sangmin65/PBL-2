@@ -8,13 +8,13 @@ package LMS.MyClass;
  */
 public class User extends DB_Element
 {
-    private String userID;   // 유저 ID
+    private String userID;   // 이용자 ID
     private String name;     // 이름
 
     /**
      * User 클래스의 객체 생성자
      * 
-     * @param  userID   유저 ID
+     * @param  userID   이용자 ID
      * @param  name     이름
      */
     public User(String userID, String name)
@@ -26,7 +26,7 @@ public class User extends DB_Element
     /**
      * getID() - DB_Element의 추상 메소드를 구현한 이용자 ID를 반환하는 메소드.
      *
-     * @return   유저 ID
+     * @return   이용자 ID
      */
     @Override
     public String getID()
@@ -35,9 +35,9 @@ public class User extends DB_Element
     }
 
     /**
-     * toString() - 유저 정보를 문자열로 반환하는 메소드.
+     * toString() - 이용자 정보를 문자열로 반환하는 메소드.
      *
-     * @return    유저 ID, 이름 문자열
+     * @return    이용자 ID, 이름 문자열
      */
     @Override
     public String toString()

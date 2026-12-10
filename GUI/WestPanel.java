@@ -2,12 +2,12 @@ package GUI;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.*;
+import java.awt.event.ActionListener;
 /**
  * Write a description of class WestPanel here.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author (2024320052 오번가수영)
+ * @version (2026-12-09)
  */
 public class WestPanel extends JPanel
 {
@@ -18,7 +18,7 @@ public class WestPanel extends JPanel
     private JButton availableBooksBtn;
     private JButton borrowedBooksBtn;
     /**
-     * NorthPanel 클래스의 객체 생성자
+     * Constructor for objects of class WestPanel
      */
     public WestPanel(ActionListener listener)
     {
@@ -35,7 +35,7 @@ public class WestPanel extends JPanel
         
         registerUserBtn.setActionCommand("REGISTER_USER");
         registerBookBtn.setActionCommand("REGISTER_BOOK");
-        borrowedBooksBtn.setActionCommand("BORROW_BOOK");
+        borrowBookBtn.setActionCommand("BORROW_BOOK");
         returnBookBtn.setActionCommand("RETURN_BOOK");
         availableBooksBtn.setActionCommand("AVAILABLE_BOOKS");
         borrowedBooksBtn.setActionCommand("BORROWED_BOOKS");
