@@ -66,7 +66,9 @@ public class MyListener implements ActionListener
             centerPanel.showPanel("AVAILABLE_BOOKS");
 
             StringBuilder text = new StringBuilder();
-
+            
+            text.append("도서 ID, 제목, 저자\n");
+            text.append("----------------------------------------\n");
             for (Book book : libMS.displayBooksForLoan())
             {
                 text.append(book).append("\n");
